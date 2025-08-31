@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCash Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #003285 0%, #0070ba 100%);
+            color: #333;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 850px;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #003285 0%, #0070ba 100%);
+            color: white;
+            padding: 20px 15px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-info h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .user-info .bold-name {
+            font-weight: 800;
+            font-size: 19px;
+        }
+
+        .user-info .avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+        }
+
+        .balance-section {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .balance-amount {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px 15px;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0070ba 0%, #003285 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 8px rgba(0, 112, 186, 0.3);
+        }
+
+        .action-label {
+            font-size: 12px;
+            text-align: center;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Services */
+        .services {
+            padding: 15px;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #003285;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title span {
+            color: #0070ba;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #e4f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0070ba;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .service-label {
+            font-size: 11px;
+            text-align: center;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Ad Banner */
+        .ad-banner {
+            margin: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .ad-banner img {
+            width: 100%;
+            display: block;
+        }
+
+        .ad-banner .ad-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: white;
+            padding: 12px 0;
+            border-top: 1px solid #eee;
+            margin-top: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-icon {
+            color: #0070ba;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            color: #0070ba;
+            font-weight: 500;
+        }
+
+        .nav-item.active .nav-icon {
+            color: #003285;
+        }
+
+        .nav-item.active .nav-label {
+            color: #003285;
+            font-weight: 600;
+        }
+
+        /* Promotional Section */
+        .promo-section {
+            padding: 15px;
+            background: white;
+            margin: 10px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .promo-cards {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 5px 0;
+            scrollbar-width: none;
+        }
+
+        .promo-cards::-webkit-scrollbar {
+            display: none;
+        }
+
+        .promo-card {
+            flex: 0 0 auto;
+            width: 250px;
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .promo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Recent Transactions */
+        .transactions {
+            padding: 15px;
+            background: white;
+            margin: 10px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0070ba;
+            font-size: 18px;
+            margin-right: 12px;
+        }
+
+        .transaction-details {
+            flex: 1;
+        }
+
+        .transaction-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .transaction-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .transaction-amount {
+            font-size: 14px;
+            font-weight: 600;
+            color: #28a745;
+        }
+
+        .transaction-amount.negative {
+            color: #dc3545;
+        }
+
+        /* GCash Features */
+        .gcash-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            margin: 10px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .feature-icon {
+            width: 30px;
+            height: 30px;
+            background: #0070ba;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .feature-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Scan to Pay Button */
+        .scan-button {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0070ba 0%, #003285 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0, 112, 186, 0.5);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="user-info">
+                <h1>Hello <span class="bold-name">Maria Mary Magbanua</span></h1>
+                <div class="avatar">MM</div>
+            </div>
+            <div class="balance-section">
+                <div class="balance-label">Total Balance</div>
+                <div class="balance-amount">₱800,500.00</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-btn">
+                <div class="action-icon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="action-label">Send Money</div>
+            </div>
+            <div class="action-btn">
+                <div class="action-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="action-label">Cash In</div>
+            </div>
+            <div class="action-btn">
+                <div class="action-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div class="action-label">QR Code</div>
+            </div>
+            <div class="action-btn">
+                <div class="action-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="action-label">Bank Transfer</div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="services">
+            <div class="section-title">
+                Services <span>See All</span>
+            </div>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="service-label">Load</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="service-label">Bills</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="service-label">Games</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="service-label">Savings</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="service-label">Shopping</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="service-label">Promos</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="service-label">Donations</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                    <div class="service-label">More</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GCash Features -->
+        <div class="gcash-features">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-label">GCredit</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <div class="feature-label">GSave</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="feature-label">GInvest</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="feature-label">GLoans</div>
+            </div>
+        </div>
+
+        <!-- Advertisement Banner -->
+        <div class="ad-banner">
+            <div class="ad-tag">NEW</div>
+            <img src="https://via.placeholder.com/400x150/0070ba/ffffff?text=GCash+Exclusive+Promo+Win+P10,000" alt="GCash Promo">
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transactions">
+            <div class="section-title">
+                Recent Transactions <span>See All</span>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Coffee Shop</div>
+                    <div class="transaction-date">Today, 10:30 AM</div>
+                </div>
+                <div class="transaction-amount negative">-₱180.00</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Cash In</div>
+                    <div class="transaction-date">Yesterday, 3:45 PM</div>
+                </div>
+                <div class="transaction-amount">+₱5,000.00</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Restaurant</div>
+                    <div class="transaction-date">Apr 12, 7:20 PM</div>
+                </div>
+                <div class="transaction-amount negative">-₱1,200.00</div>
+            </div>
+        </div>
+
+        <!-- Promotional Section -->
+        <div class="promo-section">
+            <div class="section-title">
+                For You <span>See All</span>
+            </div>
+            <div class="promo-cards">
+                <div class="promo-card">
+                    <img src="https://via.placeholder.com/250x120/003285/ffffff?text=GCash+Invest+Earn+Up+To+6.5%25" alt="GCash Invest">
+                </div>
+                <div class="promo-card">
+                    <img src="https://via.placeholder.com/250x120/0070ba/ffffff?text=GCash+Credit+Get+Up+To+P30,000" alt="GCash Credit">
+                </div>
+                <div class="promo-card">
+                    <img src="https://via.placeholder.com/250x120/003285/ffffff?text=GCash+Insurance+Protect+Your+Family" alt="GCash Insurance">
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-item active">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-label">Home</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="nav-label">Transactions</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div class="nav-label">My QR</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="nav-label">Profile</div>
+            </div>
+        </div>
+
+        <!-- Scan to Pay Button -->
+        <div class="scan-button">
+            <i class="fas fa-qrcode"></i>
+        </div>
+    </div>
+
+    <script>
+        // Simple script to handle navigation active state
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
